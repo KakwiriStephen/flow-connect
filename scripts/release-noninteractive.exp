@@ -1,0 +1,23 @@
+#!/usr/bin/expect -f
+set timeout 600
+cd /Users/Stephen/Projects/FlowConnect/flow-connect
+spawn npx wix release -c "Fix relay env loading and production HubSpot credentials" -t minor
+expect {
+  -re {(?i)confirm|continue|proceed|yes/no|enter|press} {
+    send "\r"
+    exp_continue
+  }
+  -re {Version .* was created} {
+    exit 0
+  }
+  -re {failed|error|Error} {
+    exit 1
+  }
+  eof {
+    catch wait result
+    exit [lindex $result 3]
+  }
+  timeout {
+    exit 1
+  }
+}

@@ -1,0 +1,157 @@
+/* FlowConnect — clean dashboard theme (forest green primary) */
+.flowconnect-theme {
+  --wds-color-blue-600: #eefaf4;
+  --wds-color-blue-500: #e1f4eb;
+  --wds-color-blue-400: #c8e8d6;
+  --wds-color-blue-350: #a8dcc0;
+  --wds-color-blue-300: #7ec9a0;
+  --wds-color-blue-250: #3d9970;
+  --wds-color-blue-200: #00875a;
+  --wds-color-blue-150: #006644;
+  --wds-color-blue-100: #006644;
+  --wds-color-blue-50: #005538;
+  --wds-color-blue-0: #004d33;
+
+  --wds-color-fill-standard-primary: #006644;
+  --wds-color-fill-standard-primary-hover: #005538;
+  --wds-color-fill-standard-primary-active: #004d33;
+
+  --wds-color-text-primary: #006644;
+  --wds-color-text-link: #006644;
+  --wds-color-text-link-hover: #004d33;
+}
+
+.flowconnect-shell {
+  background: #f4f5f7;
+  margin: -24px -48px;
+  padding: 32px 48px 48px;
+  min-height: calc(100vh - 120px);
+}
+
+.flowconnect-panel {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #eaecf0;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  overflow: hidden;
+}
+
+.flowconnect-panel + .flowconnect-panel {
+  margin-top: 20px;
+}
+
+.flowconnect-panel-body {
+  padding: 20px 24px;
+}
+
+.flowconnect-connection-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.flowconnect-connection-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.flowconnect-connection-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flowconnect-connection-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #e8f5ef;
+  color: #006644;
+  flex-shrink: 0;
+}
+
+.flowconnect-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.flowconnect-toolbar-start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.flowconnect-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.flowconnect-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.flowconnect-pill--connected {
+  background: #e1f4eb;
+  color: #006644;
+}
+
+.flowconnect-pill--disconnected {
+  background: #f0f1f3;
+  color: #667085;
+}
+
+.flowconnect-pill--wix {
+  background: #eef4ff;
+  color: #3b5998;
+}
+
+.flowconnect-pill--hubspot {
+  background: #fff4e6;
+  color: #c45d00;
+}
+
+.flowconnect-pill--direction {
+  background: #f0f1f3;
+  color: #475467;
+}
+
+.flowconnect-table-footer {
+  padding: 12px 24px;
+  border-top: 1px solid #f0f1f3;
+}
+
+.flowconnect-theme .flowconnect-panel table {
+  border-collapse: collapse;
+}
+
+.flowconnect-theme .flowconnect-panel [data-hook='table'] {
+  border: none;
+}
+
+.flowconnect-notification-anchor {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  max-width: 420px;
+}

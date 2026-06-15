@@ -1,0 +1,74 @@
+<script>
+(function () {
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var PREFIX = 'flowconnect_';
+
+  function captureFromUrl() {
+    var params = new URLSearchParams(window.location.search);
+    UTM_KEYS.forEach(function (key) {
+      var value = params.get(key);
+      if (value) {
+        sessionStorage.setItem(PREFIX + key, value);
+      }
+    });
+    sessionStorage.setItem(PREFIX + 'page_url', window.location.href);
+    if (document.referrer) {
+      sessionStorage.setItem(PREFIX + 'referrer', document.referrer);
+    }
+  }
+
+  function injectHiddenFields(form) {
+    UTM_KEYS.forEach(function (key) {
+      var value = sessionStorage.getItem(PREFIX + key);
+      if (!value) return;
+      var input = form.querySelector('input[name="' + key + '"]');
+      if (!input) {
+        input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        form.appendChild(input);
+      }
+      input.value = value;
+    });
+
+    var pageUrl = sessionStorage.getItem(PREFIX + 'page_url');
+    if (pageUrl) {
+      var pageInput = form.querySelector('input[name="page_url"]');
+      if (!pageInput) {
+        pageInput = document.createElement('input');
+        pageInput.type = 'hidden';
+        pageInput.name = 'page_url';
+        form.appendChild(pageInput);
+      }
+      pageInput.value = pageUrl;
+    }
+
+    var referrer = sessionStorage.getItem(PREFIX + 'referrer');
+    if (referrer) {
+      var refInput = form.querySelector('input[name="referrer"]');
+      if (!refInput) {
+        refInput = document.createElement('input');
+        refInput.type = 'hidden';
+        refInput.name = 'referrer';
+        form.appendChild(refInput);
+      }
+      refInput.value = referrer;
+    }
+  }
+
+  function scanForms() {
+    document.querySelectorAll('form').forEach(injectHiddenFields);
+  }
+
+  captureFromUrl();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scanForms);
+  } else {
+    scanForms();
+  }
+
+  if (document.body) {
+    new MutationObserver(scanForms).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>

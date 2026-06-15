@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FlowConnect — HubSpot</title>
+</head>
+<body>
+  <p id="message">Completing HubSpot connection…</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+    const message = document.getElementById('message');
+
+    if (window.opener) {
+      window.opener.postMessage(
+        { type: 'flowconnect-hubspot-oauth', code: code, error: error },
+        '*',
+      );
+    }
+
+    if (error) {
+      message.textContent = 'HubSpot authorization failed. Close this tab and try again in the dashboard.';
+    } else if (code) {
+      message.textContent = 'HubSpot authorized. Close this tab and click Refresh in the FlowConnect dashboard.';
+      setTimeout(function () { window.close(); }, 2000);
+    } else {
+      message.textContent = 'Missing authorization code. Close this tab and try again.';
+    }
+  </script>
+</body>
+</html>
